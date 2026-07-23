@@ -1,9 +1,7 @@
-import express, { Express } from 'express';
-import healthRouter from './routes/health.route';
+import 'dotenv/config';
+import app from './app.js';
 
-const server: Express = express();
-
-server.use(express.json());
-server.use('/health', healthRouter);
-
-export default server;
+const port = Number(process.env.PORT) || 3000;
+app.listen(port, () => {
+  console.log(`app is runing on ${port} port`);
+});

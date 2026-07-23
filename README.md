@@ -1,3 +1,3 @@
 # qw-wallet-backend
 
-``` simple qr wallet project```
+A QR Wallet backend built with Express, TypeScript, Prisma, and PostgreSQL.

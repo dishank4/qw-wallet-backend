@@ -1,0 +1,39 @@
+{
+  // ---------- Editor ----------
+  "editor.tabSize": 2,
+  "editor.insertSpaces": true,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "always",
+    "source.organizeImports": "always"
+  },
+  // ---------- Files ----------
+  "files.eol": "\n",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  // ---------- TypeScript ----------
+  "typescript.tsdk": "node_modules/typescript/lib",
+  // ---------- Explorer ----------
+  "explorer.confirmDelete": false,
+  "explorer.confirmDragAndDrop": false,
+  // ---------- Terminal ----------
+  "terminal.integrated.defaultProfile.windows": "PowerShell",
+  // ---------- Git ----------
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  // ---------- ESLint ----------
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
+  "eslint.format.enable": true,
+  // ---------- Prettier ----------
+  "prettier.requireConfig": true,
+  // ---------- Misc ----------
+  "breadcrumbs.enabled": true,
+  "editor.linkedEditing": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  }
+}

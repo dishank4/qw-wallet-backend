@@ -68,4 +68,14 @@ export class UserService {
 
     return users;
   }
+
+  async generatePublicIdentifier(id: number): Promise<IUserResponse | null> {
+    const user = await this.repository.getUserById(id);
+
+    if (!user) {
+      throw new AppError(404, 'user not found');
+    }
+
+    return await this.repository.generateUserQR(id, crypto.randomUUID());
+  }
 }

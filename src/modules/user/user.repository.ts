@@ -24,7 +24,7 @@ export class UserRepository {
     });
   }
 
-  async getUserList(): Promise<Omit<Users, 'passwordHash'>[]> {
+  async getUserList(): Promise<Omit<Users, 'passwordHash' | 'publicIdentifier'>[]> {
     return await this.prisma.users.findMany({
       select: {
         id: true,
@@ -42,6 +42,13 @@ export class UserRepository {
   async getUserById(id: number): Promise<Users | null> {
     return await this.prisma.users.findUnique({
       where: { id: id },
+    });
+  }
+
+  async generateUserQR(id: number, publicIdentifier: string): Promise<Users | null> {
+    return await this.prisma.users.update({
+      where: { id: id },
+      data: { publicIdentifier: publicIdentifier },
     });
   }
 }

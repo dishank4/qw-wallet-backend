@@ -33,6 +33,12 @@ export class UserController {
     const users = this.service.getUserList();
     return res.status(200).json(AppResponse.success(200, users));
   };
+
+  generatePI = async (req: Request, res: Response) => {
+    const id = Number(req.params.id);
+    const user = this.service.generatePublicIdentifier(id);
+    return res.status(200).json(AppResponse.success(200, user));
+  };
 }
 
 const repository = new UserRepository(prisma);

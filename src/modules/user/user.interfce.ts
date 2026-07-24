@@ -26,6 +26,7 @@ export interface IUserResponse {
   isActive: boolean;
   createdAt: string | Date;
   updatedAt: string | Date;
+  publicIdentifier?: string | null;
 }
 
 export interface IUserFilter {

@@ -3,6 +3,7 @@ import express, { Express } from 'express';
 import helmet from 'helmet';
 import { errorHandlerMiddleware } from './middlewares/error-handler.middleware.js';
 import { requestConextMiddleware } from './middlewares/request-context.middleware.js';
+import authRouter from './modules/auth/auth.router.js';
 import userRouter from './modules/user/user.route.js';
 import { httpLogger } from './shared/logger/http-logger.js';
 import { logger } from './shared/logger/logger.js';
@@ -23,6 +24,7 @@ app.get('/health', (_req, res) => {
   });
 });
 
+app.use('/auth', authRouter);
 app.use(userRouter);
 
 app.use(errorHandlerMiddleware);

@@ -1,7 +1,9 @@
 import cors from 'cors';
 import express, { Express } from 'express';
 import helmet from 'helmet';
+import { errorHandlerMiddleware } from './middlewares/error-handler.middleware.js';
 import { requestConextMiddleware } from './middlewares/request-context.middleware.js';
+import userRouter from './modules/user/user.route.js';
 import { httpLogger } from './shared/logger/http-logger.js';
 import { logger } from './shared/logger/logger.js';
 import { RequestContext } from './shared/request-context/request-context.js';
@@ -20,5 +22,9 @@ app.get('/health', (_req, res) => {
     status: 'OK',
   });
 });
+
+app.use(userRouter);
+
+app.use(errorHandlerMiddleware);
 
 export default app;

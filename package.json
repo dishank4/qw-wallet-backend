@@ -34,11 +34,15 @@
   },
   "homepage": "https://github.com/dishank4/qw-wallet-backend#readme",
   "dependencies": {
+    "@prisma/client": "^7.9.0",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
     "helmet": "^8.3.0",
-    "morgan": "^1.11.0"
+    "morgan": "^1.11.0",
+    "pino": "^10.3.1",
+    "pino-http": "^11.0.0",
+    "prisma": "^7.9.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -49,6 +53,7 @@
     "eslint": "^10.7.0",
     "eslint-config-prettier": "^10.1.8",
     "globals": "^17.7.0",
+    "pino-pretty": "^13.1.3",
     "prettier": "^3.9.6",
     "rimraf": "^6.1.3",
     "tsx": "^4.23.1",

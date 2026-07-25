@@ -51,4 +51,10 @@ export class UserRepository {
       data: { publicIdentifier: publicIdentifier },
     });
   }
+
+  async getUserBypblucIdentifier(publicIdentifier: string): Promise<Users | null> {
+    return await this.prisma.users.findUnique({
+      where: { publicIdentifier },
+    });
+  }
 }

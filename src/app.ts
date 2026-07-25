@@ -1,6 +1,5 @@
 import cors from 'cors';
 import express, { Express } from 'express';
-import helmet from 'helmet';
 import { errorHandlerMiddleware } from './middlewares/error-handler.middleware.js';
 import { requestConextMiddleware } from './middlewares/request-context.middleware.js';
 import authRouter from './modules/auth/auth.router.js';
@@ -14,8 +13,13 @@ const app: Express = express();
 app.use(requestConextMiddleware);
 app.use(httpLogger);
 app.use(express.json());
-app.use(helmet());
-app.use(cors());
+// app.use(helmet());
+app.use(
+  cors({
+    origin: 'http://localhost',
+    credentials: true,
+  }),
+);
 
 app.get('/health', (_req, res) => {
   logger.info({ reqID: RequestContext.getRequestId() }, 'health check api');

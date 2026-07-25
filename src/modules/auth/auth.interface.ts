@@ -11,4 +11,7 @@ export interface IAuthTokensResponse {
   accessToken: string;
   refreshToken: string;
   expiresAt: string;
+  firstName?: string;
+  publicIdentifier?: string | null;
+  id?: number;
 }

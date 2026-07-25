@@ -52,6 +52,9 @@ export class AuthService {
       accessToken,
       refreshToken,
       expiresAt: refreshExpiresAt.toISOString(),
+      firstName: user.firstName,
+      publicIdentifier: user.publicIdentifier,
+      id: user.id,
     };
   }
 

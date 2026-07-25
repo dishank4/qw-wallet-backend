@@ -19,7 +19,7 @@ export class UserController {
 
   findById = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
-    const user = this.service.getUserById(id);
+    const user = await this.service.getUserById(id);
     return res.status(200).json(AppResponse.success(200, user));
   };
 
@@ -30,13 +30,19 @@ export class UserController {
   };
 
   list = async (req: Request, res: Response) => {
-    const users = this.service.getUserList();
+    const users = await this.service.getUserList();
     return res.status(200).json(AppResponse.success(200, users));
   };
 
   generatePI = async (req: Request, res: Response) => {
     const id = Number(req.params.id);
-    const user = this.service.generatePublicIdentifier(id);
+    const user = await this.service.generatePublicIdentifier(id);
+    return res.status(200).json(AppResponse.success(200, user));
+  };
+
+  getUserByPI = async (req: Request, res: Response) => {
+    const pi = Number(req.body.publicIdentifier);
+    const user = await this.service.getUserById(pi);
     return res.status(200).json(AppResponse.success(200, user));
   };
 }

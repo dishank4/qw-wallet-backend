@@ -1,4 +1,4 @@
-import { PrismaClient, Users } from '../../generated/prisma/index.js';
+import { Prisma, PrismaClient, Users } from '../../generated/prisma/index.js';
 import { ICreateUserRequest } from './user.interfce.js';
 
 export class UserRepository {
@@ -46,13 +46,26 @@ export class UserRepository {
   }
 
   async generateUserQR(id: number, publicIdentifier: string): Promise<Users | null> {
-    return await this.prisma.users.update({
-      where: { id: id },
-      data: { publicIdentifier: publicIdentifier },
+    return await this.prisma.$transaction(async (tx) => {
+      const updatedUser = await tx.users.update({
+        where: { id },
+        data: { publicIdentifier },
+      });
+
+      await tx.accounts.create({
+        data: {
+          userId: id,
+          accountType: 'WALLET',
+          balance: new Prisma.Decimal(0),
+          status: 'ACTIVE',
+        },
+      });
+
+      return updatedUser;
     });
   }
 
-  async getUserBypblucIdentifier(publicIdentifier: string): Promise<Users | null> {
+  async getUserByPublicIdentifier(publicIdentifier: string): Promise<Users | null> {
     return await this.prisma.users.findUnique({
       where: { publicIdentifier },
     });

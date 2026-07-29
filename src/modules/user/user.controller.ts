@@ -41,8 +41,8 @@ export class UserController {
   };
 
   getUserByPI = async (req: Request, res: Response) => {
-    const pi = Number(req.body.publicIdentifier);
-    const user = await this.service.getUserById(pi);
+    const publicIdentifier = req.body.publicIdentifier as string;
+    const user = await this.service.getUserByPublicIdentifier(publicIdentifier);
     return res.status(200).json(AppResponse.success(200, user));
   };
 }

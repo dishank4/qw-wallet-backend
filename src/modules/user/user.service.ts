@@ -1,4 +1,5 @@
 import bcrypt from 'bcrypt';
+import crypto from 'crypto';
 import { AppError } from '../../common/errors/app-error.js';
 import { ICreateUserRequest, IUserResponse } from './user.interfce.js';
 import { UserRepository } from './user.repository.js';
@@ -21,7 +22,7 @@ export class UserService {
     const passwordHashFromReq = await bcrypt.hash(request.password, 10);
 
     const user = await this.repository.create(request, passwordHashFromReq);
-    const { passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
+    const { passwordHash: _passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
     return {
       ...userWithoutPasswordHash,
       createdAt: createdAt.toString(),
@@ -36,7 +37,7 @@ export class UserService {
       throw new AppError(404, 'user not found');
     }
 
-    const { passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
+    const { passwordHash: _passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
     return {
       ...userWithoutPasswordHash,
       createdAt: createdAt.toString(),
@@ -51,7 +52,7 @@ export class UserService {
       throw new AppError(404, 'user not found');
     }
 
-    const { passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
+    const { passwordHash: _passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
     return {
       ...userWithoutPasswordHash,
       createdAt: createdAt.toString(),
@@ -69,22 +70,46 @@ export class UserService {
     return users;
   }
 
-  async generatePublicIdentifier(id: number): Promise<IUserResponse | null> {
+  async generatePublicIdentifier(id: number): Promise<IUserResponse> {
     const user = await this.repository.getUserById(id);
 
     if (!user) {
       throw new AppError(404, 'user not found');
     }
 
-    return await this.repository.generateUserQR(id, crypto.randomUUID());
+    if (user.publicIdentifier) {
+      throw new AppError(409, 'Public identifier already exists');
+    }
+
+    const updatedUser = await this.repository.generateUserQR(id, crypto.randomUUID());
+    if (!updatedUser) {
+      throw new AppError(500, 'Unable to generate public identifier');
+    }
+
+    const {
+      passwordHash: _passwordHash,
+      createdAt,
+      updatedAt,
+      ...userWithoutPasswordHash
+    } = updatedUser;
+    return {
+      ...userWithoutPasswordHash,
+      createdAt: createdAt.toString(),
+      updatedAt: updatedAt.toString(),
+    };
   }
 
-  async getUserByPublicIdentifier(publicIdentifier: string): Promise<IUserResponse | null> {
-    const user = this.repository.getUserBypblucIdentifier(publicIdentifier);
+  async getUserByPublicIdentifier(publicIdentifier: string): Promise<IUserResponse> {
+    const user = await this.repository.getUserByPublicIdentifier(publicIdentifier);
     if (!user) {
       throw new AppError(404, 'user not found');
     }
 
-    return user;
+    const { passwordHash: _passwordHash, createdAt, updatedAt, ...userWithoutPasswordHash } = user;
+    return {
+      ...userWithoutPasswordHash,
+      createdAt: createdAt.toString(),
+      updatedAt: updatedAt.toString(),
+    };
   }
 }

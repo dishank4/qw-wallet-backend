@@ -12,6 +12,35 @@ datasource db {
   provider = "postgresql"
 }
 
+enum AccountType {
+  BANK
+  WALLET
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+  CLOSED
+}
+
+enum TransactionType {
+  LOAD_MONEY
+  SEND_MONEY
+  RECEIVE_MONEY
+  WITHDRAW
+}
+
+enum TransactionStatus {
+  PENDING
+  SUCCESS
+  FAILED
+}
+
+enum LedgerEntryType {
+  CREDIT
+  DEBIT
+}
+
 model Users {
   id               Int      @id @default(autoincrement())
   email            String   @unique
@@ -24,6 +53,8 @@ model Users {
   updatedAt        DateTime @updatedAt
   publicIdentifier String? @unique
   sessions         Sessions[]
+  accounts         Accounts[]
+  transactions     Transactions[] @relation("initiatedByUser")
 }
 
 model Sessions {
@@ -36,4 +67,60 @@ model Sessions {
   updatedAt    DateTime @updatedAt
 
   @@index([userId])
+}
+
+model Accounts {
+  id          Int           @id @default(autoincrement())
+  userId      Int
+  accountType AccountType
+  balance     Decimal       @default(0)
+  status      AccountStatus @default(ACTIVE)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user            Users          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ledgerEntries   LedgerEntries[]
+  fromTransactions Transactions[] @relation("fromAccount")
+  toTransactions   Transactions[] @relation("toAccount")
+
+  @@unique([userId, accountType])
+  @@index([userId])
+}
+
+model Transactions {
+  id                Int               @id @default(autoincrement())
+  referenceNo       String            @unique
+  type              TransactionType
+  status            TransactionStatus
+  amount            Decimal
+  fromAccountId     Int
+  toAccountId       Int
+  initiatedByUserId Int
+  description       String?
+  createdAt         DateTime          @default(now())
+  completedAt       DateTime?
+
+  fromAccount Accounts  @relation("fromAccount", fields: [fromAccountId], references: [id])
+  toAccount   Accounts  @relation("toAccount", fields: [toAccountId], references: [id])
+  initiatedByUser Users  @relation("initiatedByUser", fields: [initiatedByUserId], references: [id], onDelete: Cascade)
+  ledgerEntries   LedgerEntries[]
+
+  @@index([initiatedByUserId])
+}
+
+model LedgerEntries {
+  id            Int             @id @default(autoincrement())
+  transactionId Int
+  accountId     Int
+  entryType     LedgerEntryType
+  amount        Decimal
+  balanceBefore Decimal
+  balanceAfter  Decimal
+  createdAt     DateTime        @default(now())
+
+  transaction Transactions @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  account     Accounts     @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([accountId])
+  @@index([transactionId])
 }
